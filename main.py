@@ -15,6 +15,7 @@ class Expense:
 # ==========================================
 def main_menu():
     all_expenses = []
+    next_expense_id = 1
 
     # Our predefined list of valid categories
     categories = [
@@ -66,13 +67,14 @@ def main_menu():
             # 3. Ask for the rest of the data
             dt = input("Enter date (YYYY-MM-DD): ")
 
-            expense_id = len(all_expenses) + 1
+            expense_id = next_expense_id
 
             # 4. Use the blueprint to create the object using our 'chosen_category'
             new_receipt = Expense(expense_id, amt, chosen_category, dt)
 
             # 5. Toss it into the list
             all_expenses.append(new_receipt)
+            next_expense_id += 1
             print("\n[+] Success! Expense added to the list.")
             
             input("\nPress Enter to return to menu...")
