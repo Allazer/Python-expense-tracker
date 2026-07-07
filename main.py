@@ -134,8 +134,25 @@ def main_menu():
 
                     found = True
                     break
-                if not found:
-                    print("Expense not found!!")
+          if not found:
+            print("Expense not found!!")
+
+        elif choice == "4":
+
+            id_check =  int(input("Enter expense_id to delete: "))
+            found = False
+          
+            for expense in all_expenses:
+                if id_check == expense.expense_id:
+                    all_expenses.remove(expense)
+                    print("Expense deleted successfully!")
+
+                    found = True
+                    break
+            if not found:
+              print(f"Expense with ID {id_check} not found! ")     
+                
+
                     
 
                 
