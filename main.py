@@ -1,5 +1,11 @@
+import json
+import os
+
+DATA_FILE = "expenses.json"
+
+
 # ==========================================
-# STEP 2: THE EXPENSE BLUEPRINT
+# STEP 1: THE EXPENSE BLUEPRINT
 # ==========================================
 class Expense:
     """Blueprint for a single expense receipt."""
@@ -10,12 +16,56 @@ class Expense:
         self.date = date
 
 
+    def to_dict(self):
+      return {
+        "expense_id": self.expense_id,
+        "amount": self.amount,
+        "category": self.category,
+        "date": self.date
+    }
+
+    @classmethod
+    def from_dict(cls, data):
+      return cls(
+        data["expense_id"],
+        data["amount"],
+        data["category"],
+        data["date"]
+    )
+
+
+def save_expenses(all_expenses):
+    data = [expense.to_dict() for expense in all_expenses]
+    with open(DATA_FILE, "w") as f:
+        json.dump(data, f, indent=4)
+
+
+def load_expenses():
+    if not os.path.exists(DATA_FILE):
+        return [], 1
+
+    try:
+        with open(DATA_FILE, "r") as f:
+            data = json.load(f)
+    except json.JSONDecodeError:
+        print("[!] Warning: data file was empty or corrupted. Starting fresh.")
+        return [], 1
+
+    all_expenses = [Expense.from_dict(item) for item in data]
+
+    if all_expenses:
+        next_id = max(e.expense_id for e in all_expenses) + 1
+    else:
+        next_id = 1
+
+    return all_expenses, next_id
+
+
 # ==========================================
 # MAIN MENU
 # ==========================================
 def main_menu():
-    all_expenses = []
-    next_expense_id = 1
+    all_expenses, next_expense_id = load_expenses()
 
     # Our predefined list of valid categories
     categories = [
@@ -75,6 +125,7 @@ def main_menu():
             # 5. Toss it into the list
             all_expenses.append(new_receipt)
             next_expense_id += 1
+            save_expenses(all_expenses)
             print("\n[+] Success! Expense added to the list.")
             
             input("\nPress Enter to return to menu...")
@@ -132,6 +183,7 @@ def main_menu():
                     expense.amount = float(new_amount)
                     expense.category = chosen_category
                     expense.date = new_date
+                    save_expenses(all_expenses)
                     print("Expense updated successfully!")
 
                     found = True
@@ -147,6 +199,7 @@ def main_menu():
             for expense in all_expenses:
                 if id_check == expense.expense_id:
                     all_expenses.remove(expense)
+                    save_expenses(all_expenses)
                     print("Expense deleted successfully!")
 
                     found = True

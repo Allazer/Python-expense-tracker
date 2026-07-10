@@ -1,0 +1,14 @@
+[
+    {
+        "expense_id": 1,
+        "amount": 3000.0,
+        "category": "Miscellaneous",
+        "date": "2026-04-20"
+    },
+    {
+        "expense_id": 2,
+        "amount": 15000.0,
+        "category": "Food",
+        "date": "2026-06-30"
+    }
+]
