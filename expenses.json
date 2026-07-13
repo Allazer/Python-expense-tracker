@@ -1,14 +1,134 @@
 [
     {
-        "expense_id": 1,
-        "amount": 3000.0,
-        "category": "Miscellaneous",
-        "date": "2026-04-20"
+        "expense_id": 3,
+        "amount": 800.0,
+        "category": "Food",
+        "date": "2026-02-02"
     },
     {
-        "expense_id": 2,
-        "amount": 15000.0,
+        "expense_id": 4,
+        "amount": 250.0,
         "category": "Food",
-        "date": "2026-06-30"
+        "date": "2026-02-03"
+    },
+    {
+        "expense_id": 5,
+        "amount": 1000.0,
+        "category": "House Bills",
+        "date": "2026-02-04"
+    },
+    {
+        "expense_id": 6,
+        "amount": 500.0,
+        "category": "Entertainment",
+        "date": "2026-02-05"
+    },
+    {
+        "expense_id": 7,
+        "amount": 350.0,
+        "category": "Transport",
+        "date": "2026-02-06"
+    },
+    {
+        "expense_id": 8,
+        "amount": 1000.0,
+        "category": "Clothing",
+        "date": "2026-02-07"
+    },
+    {
+        "expense_id": 9,
+        "amount": 280.0,
+        "category": "Food",
+        "date": "2026-02-10"
+    },
+    {
+        "expense_id": 10,
+        "amount": 850.0,
+        "category": "Miscellaneous",
+        "date": "2026-02-11"
+    },
+    {
+        "expense_id": 11,
+        "amount": 270.0,
+        "category": "Entertainment",
+        "date": "2026-02-12"
+    },
+    {
+        "expense_id": 12,
+        "amount": 900.0,
+        "category": "House Bills",
+        "date": "2026-02-13"
+    },
+    {
+        "expense_id": 13,
+        "amount": 650.0,
+        "category": "Food",
+        "date": "2026-02-14"
+    },
+    {
+        "expense_id": 14,
+        "amount": 460.0,
+        "category": "House Bills",
+        "date": "2026-02-16"
+    },
+    {
+        "expense_id": 15,
+        "amount": 510.0,
+        "category": "Transport",
+        "date": "2026-02-17"
+    },
+    {
+        "expense_id": 16,
+        "amount": 500.0,
+        "category": "Miscellaneous",
+        "date": "2026-02-18"
+    },
+    {
+        "expense_id": 17,
+        "amount": 380.0,
+        "category": "Clothing",
+        "date": "2026-02-19"
+    },
+    {
+        "expense_id": 18,
+        "amount": 550.0,
+        "category": "Entertainment",
+        "date": "2026-02-20"
+    },
+    {
+        "expense_id": 19,
+        "amount": 830.0,
+        "category": "Miscellaneous",
+        "date": "2026-02-21"
+    },
+    {
+        "expense_id": 20,
+        "amount": 700.0,
+        "category": "House Bills",
+        "date": "2026-02-23"
+    },
+    {
+        "expense_id": 21,
+        "amount": 500.0,
+        "category": "Food",
+        "date": "2026-02-24"
+    },
+    {
+        "expense_id": 22,
+        "amount": 600.0,
+        "category": "Food",
+        "date": "2026-02-24"
+    },
+    {
+        "expense_id": 23,
+        "amount": 450.0,
+        "category": "Miscellaneous",
+        "date": "2026-02-26"
+    },
+    {
+        "expense_id": 24,
+        "amount": 750.0,
+        "category": "Entertainment",
+        "date": "2026-02-27"
     }
 ]

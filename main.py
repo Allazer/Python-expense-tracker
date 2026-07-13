@@ -60,6 +60,73 @@ def load_expenses():
 
     return all_expenses, next_id
 
+# ==========================================
+# SEARCH FUNCTIONS
+# ==========================================
+def search_by_category(all_expenses, category):
+    return [e for e in all_expenses if e.category.lower() == category.lower()]
+
+
+def search_by_date_range(all_expenses, start_date, end_date):
+    return [e for e in all_expenses if start_date <= e.date <= end_date]
+
+
+def search_by_amount_range(all_expenses, min_amt, max_amt):
+    return [e for e in all_expenses if min_amt <= e.amount <= max_amt]
+
+
+def print_expense_table(expenses_list):
+    if not expenses_list:
+        print(" No expenses found.")
+        return
+
+    print("=" * 85)
+    print(f"{'Row':<5}{'ID':<5}{'Date':<15}{'Category':<20}{'Amount':>10}")
+    print("-" * 85)
+    for row_number, expense in enumerate(expenses_list, 1):
+        print(
+            f"{row_number:<5}"
+            f"{expense.expense_id:<5}"
+            f"{expense.date:<15}"
+            f"{expense.category:<20}"
+            f"Ksh {expense.amount:>8.2f}"
+        )
+    print("=" * 85)
+
+
+# ==========================================
+# REPORT FUNCTIONS
+# ==========================================
+def total_spent(all_expenses):
+    return sum(e.amount for e in all_expenses)
+
+
+def total_by_category(all_expenses):
+    totals = {}
+    for e in all_expenses:
+        totals[e.category] = totals.get(e.category, 0) + e.amount
+    return totals
+
+
+def highest_expense(all_expenses):
+    if not all_expenses:
+        return None
+    return max(all_expenses, key=lambda e: e.amount)
+
+
+def lowest_expense(all_expenses):
+    if not all_expenses:
+        return None
+    return min(all_expenses, key=lambda e: e.amount)
+
+
+def monthly_summary(all_expenses):
+    totals = {}
+    for e in all_expenses:
+        month = e.date[:7]
+        totals[month] = totals.get(month, 0) + e.amount
+    return totals
+
 
 # ==========================================
 # MAIN MENU
@@ -205,16 +272,83 @@ def main_menu():
                     found = True
                     break
             if not found:
-              print(f"Expense with ID {id_check} not found! ")     
-                
+              print(f"Expense with ID {id_check} not found! ") 
 
-                    
 
-                
-                          
-           
-                    
+        elif choice == "5":
+            
+            print("\n--- Search Expenses ---")
+            print("1. By Category")
+            print("2. By Date ")
+            print("3. By Amount ")
+            search_choice = input("Enter your choice (1-3): ").strip()
 
+            if search_choice == "1":
+                cat_input = input("Enter category to search: ").strip()
+                results = search_by_category(all_expenses, cat_input)
+                print_expense_table(results)
+
+            elif search_choice == "2":
+                start = input("Enter start date (YYYY-MM-DD): ").strip()
+                end = input("Enter end date (YYYY-MM-DD): ").strip()
+                results = search_by_date_range(all_expenses, start, end)
+                print_expense_table(results)
+
+            elif search_choice == "3":
+                min_amt = float(input("Enter minimum amount: "))
+                max_amt = float(input("Enter maximum amount: "))
+                results = search_by_amount_range(all_expenses, min_amt, max_amt)
+                print_expense_table(results)
+
+            else:
+                print("[!] Invalid choice.")
+
+            input("\nPress Enter to return to menu...")
+
+        elif choice == "6":
+            print("\n--- Reports ---")
+            print("1. Total Spent")
+            print("2. Breakdown by Category")
+            print("3. Highest & Lowest Expense")
+            print("4. Monthly Summary")
+            report_choice = input("Enter your choice (1-4): ").strip()
+
+            if report_choice == "1":
+                print(f"\nTotal spent: Ksh {total_spent(all_expenses):.2f}")
+
+            elif report_choice == "2":
+                breakdown = total_by_category(all_expenses)
+                if not breakdown:
+                    print("\n No expenses recorded yet.")
+                else:
+                    print("\n--- Spending by Category ---")
+                    for category, amount in breakdown.items():
+                        print(f"{category:<20} Ksh {amount:>10.2f}")
+
+            elif report_choice == "3":
+                top = highest_expense(all_expenses)
+                bottom = lowest_expense(all_expenses)
+                if top is None:
+                    print("\n No expenses recorded yet.")
+                else:
+                    print(f"\nHighest: {top.category} - Ksh {top.amount:.2f} on {top.date}")
+                    print(f"Lowest:  {bottom.category} - Ksh {bottom.amount:.2f} on {bottom.date}")
+
+            elif report_choice == "4":
+                monthly = monthly_summary(all_expenses)
+                if not monthly:
+                    print("\n No expenses recorded yet.")
+                else:
+                    print("\n--- Monthly Summary ---")
+                    for month, amount in sorted(monthly.items()):
+                        print(f"{month:<10} Ksh {amount:>10.2f}")
+
+            else:
+                print("[!] Invalid choice.")
+
+            input("\nPress Enter to return to menu...")
+
+            
         elif choice == "7":
             print("\nThank you for using Python Expense Tracker. Goodbye!")
             break
